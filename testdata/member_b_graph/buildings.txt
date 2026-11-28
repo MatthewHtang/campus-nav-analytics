@@ -1,0 +1,7 @@
+# Member B graph test buildings
+A
+B
+C
+D
+E
+F

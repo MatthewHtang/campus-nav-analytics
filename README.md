@@ -2,7 +2,7 @@
 
 **Course:** CSCE 2110 – Foundations of Data Structures  
 **University:** University of North Texas  
-**Project:** Project 2 – Milestone 1  
+**Project:** Project 2 – Milestone 2 (Final)
 **Programming Language:** C++  
 **Team Members:** Matthew Htang, Alka Gurung, Sankalp Gupta
 
@@ -12,7 +12,7 @@ The Smart Campus Navigation and Facility Analytics System is a C++ application t
 
 This project demonstrates the use of important data structures, including a custom hash table, an adjacency-list graph, a queue for Breadth-First Search (BFS), and a general tree.
 
-The program uses a menu-driven interface to allow users to search for facilities, view campus connections, identify reachable buildings, and explore department information.
+The program uses a menu-driven interface to allow users to search for facilities, view campus connections, identify reachable buildings,find shortest paths, generate reports,and explore department information.
 
 ## 2. Project Objectives
 
@@ -24,7 +24,10 @@ Manage campus facilities using a custom hash table.
 
 Represent campus buildings and their connections using a graph.
 
-Use BFS to find reachable buildings.
+Use BFS to find reachable buildings and shortest paths.
+
+Analyze campus graph connectivity, including isolated buildings
+and connected components.
 
 Organize academic departments using a general tree.
 
@@ -74,6 +77,24 @@ Count reachable buildings.
 
 Handle invalid building names and disconnected graphs.
 
+### Shortest Path (Menu Option 8)
+
+- Find the shortest path between two campus buildings using BFS.
+- Display the buildings along the shortest path in order.
+- Display the total number of connections in the path.
+- Handle invalid starting and destination buildings.
+- Handle disconnected buildings and identical start and destination.
+- Preserve neighbor insertion order when multiple shortest paths exist.
+
+### Graph Connectivity Report (Menu Option 17)
+
+- Display the total number of buildings and connections.
+- Identify the highest building degree.
+- Display all buildings tied for the highest degree.
+- Identify isolated buildings.
+- Count connected components using BFS.
+- Handle empty graphs.
+
 ### Department Tree
 
 Store academic departments using a general tree.
@@ -104,7 +125,8 @@ Stores campus buildings and connections
 
 Queue
 
-Performs BFS traversal
+Performs BFS reachability, shortest path searches,
+and connected component traversal.
 
 General Tree
 
@@ -151,6 +173,7 @@ Step 3: Compile the Program
 From the project root, run:
 
 g++ -std=c++17 -Iinclude src/*.cpp -o campus
+
 Step 4: Run the Program
 
 Using MSYS2:
@@ -162,6 +185,26 @@ Using Windows PowerShell:
 .\campus
 
 The program will display a menu where users can select different campus management features.
+
+
+### Running Custom Graph Tests
+
+To run the program using the Member B custom graph dataset:
+
+On Linux, CELL, or MSYS2:
+
+```bash
+./campus testdata/member_b_graph
+```
+
+On Windows PowerShell:
+
+```powershell
+.\campus testdata/member_b_graph
+```
+
+Select option 8 to test shortest paths and option 17
+to test the graph connectivity report.
 
 ## 8. Input Files
 
@@ -205,6 +248,16 @@ Graph display and statistics.
 
 BFS reachability and distances.
 
+- Shortest path between connected buildings.
+- Multiple equally short paths.
+- Identical starting and destination buildings.
+- Invalid starting and destination building names.
+- Shortest path between disconnected buildings.
+- Graph connectivity reports.
+- Buildings tied for the highest degree.
+- Isolated buildings and connected components.
+- Empty graph handling.
+
 Department addition and searching.
 
 Department hierarchy and traversal.
@@ -213,7 +266,24 @@ Invalid inputs, duplicate records, and missing files.
 
 Additional test cases are stored in the testdata folder.
 
-Testing information and recorded results are documented in test_results.txt.
+### Member B Custom Graph Dataset
+
+Location: testdata/member_b_graph
+
+The custom dataset contains six buildings and four connections.
+
+Expected results:
+
+- Total buildings: 6
+- Total connections: 4
+- Highest degree: 2
+- Buildings with highest degree: A, B, C, D
+- Isolated buildings: E, F
+- Connected components: 3
+- Shortest path from A to D: A -> B -> D
+- Shortest path distance: 2 connections
+
+
 
 ## 10. GitHub Repository
 

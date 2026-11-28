@@ -5,7 +5,8 @@
  *
  * This file contains the implementation of the CampusGraph
  * class, including adding buildings, managing connections,
- * displaying graph information, and BFS reachability.
+ * displaying graph information, BFS reachability,
+ * shortest path using BFS, and graph connectivity reports.
  */
 #include "CampusGraph.h"
 #include "Utils.h"
@@ -17,7 +18,7 @@
 
 using namespace std;
 
-// Start with an empty graph.
+// Start with an empty graphs.
 CampusGraph::CampusGraph()
     : connectionCount(0)
 {
@@ -254,6 +255,7 @@ void CampusGraph::displayConnectivityReport() const
     if (buildings.empty())
     {
         cout << "Highest degree: 0\n";
+         cout << "No buildings available.\n";
         cout << "Buildings with highest degree: None\n";
         cout << "Isolated buildings: None\n";
         cout << "Connected components: 0\n";
