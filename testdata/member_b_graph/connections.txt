@@ -1,0 +1,5 @@
+# Member B graph test connections
+A|B
+A|C
+B|D
+C|D
