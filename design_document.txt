@@ -142,3 +142,16 @@ Postorder, level-order, statistics, shortest paths, and reports are Final
 features. Their existing code is not required to finish Milestone 1.
 
 -------------------------------------------------------------------------------------------
+
+
+10. Final department update (Sankalp)
+Postorder visits each child subtree before the parent. Level-order is tree
+BFS: a queue starts with the root, removes the next department, and adds
+its children in insertion order. Every department is visited once.
+Statistics scan the nodes once for the total, leaf count, greatest depth,
+and greatest direct-child count. Empty height is N/A; root-only height is 0.
+The maximum child count is 0 for empty and root-only trees.
+The existing destructor deletes every node through the owning nodes vector.
+Final department operations use menu options 9-15. This updates the earlier
+Milestone 1 tree scope. The C++ tests use ordinary streams and department
+methods; they do not launch a shell or change shared menu code.

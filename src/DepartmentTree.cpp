@@ -331,7 +331,7 @@ void DepartmentTree::displayLevelOrder() const
     printSequence("Level-order", order);
 }
 
-// Total departments, leaf count and height (N/A for an empty tree).
+// Total departments, leaves, height, and maximum number of children.
 void DepartmentTree::displayStatistics() const
 {
     if (isEmpty())
@@ -340,16 +340,22 @@ void DepartmentTree::displayStatistics() const
         cout << "Total departments: 0" << endl;
         cout << "Leaf departments: 0" << endl;
         cout << "Tree height: N/A" << endl;
+        cout << "Maximum children: 0" << endl;
         return;
     }
     int leaves = 0;
     int height = 0;
+    size_t maxChildren = 0;
     for (size_t i = 0; i < nodes.size(); i++)
     {
         // A leaf has no children.
         if (nodes[i]->children.empty())
         {
             leaves++;
+        }
+        if (nodes[i]->children.size() > maxChildren)
+        {
+            maxChildren = nodes[i]->children.size();
         }
         // The greatest depth is the height of the tree.
         if (nodes[i]->depth > height)
@@ -360,4 +366,5 @@ void DepartmentTree::displayStatistics() const
     cout << "Total departments: " << nodes.size() << endl;
     cout << "Leaf departments: " << leaves << endl;
     cout << "Tree height: " << height << endl;
+    cout << "Maximum children: " << maxChildren << endl;
 }

@@ -40,7 +40,7 @@ public:
     // Final menu options 13, 14, and 15.
     void displayPostorder() const;
     void displayLevelOrder() const; // uses a queue
-    void displayStatistics() const; // total, leaves, height
+    void displayStatistics() const; // total, leaves, height, maximum children
 
 private:
     DepartmentNode* root;
