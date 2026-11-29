@@ -434,3 +434,353 @@ Department test build - no warnings.
 The full application has two existing signed-comparison warnings in FacilityDatabase.cpp.
 Starter data and teammate modules were unchanged; these results supersede the M1 plan.
 
+
+
+============================================================
+MEMBER B - MILESTONE 2 FINAL GRAPH TESTING
+============================================================
+
+Tested by: Alka Gurung
+Date: November 29, 2026
+Environment: UNT CELL18, Linux, C++17
+Tested commit: fe9870d
+
+Build command:
+g++ -std=c++17 -Wall -Wextra -Iinclude src/*.cpp -o campus
+
+Compilation: Successful
+Errors: 0
+Warnings: 2 signed-comparison warnings in FacilityDatabase.cpp
+
+
+------------------------------------------------------------
+ORIGINAL DATASET TESTING
+------------------------------------------------------------
+
+B01. Original Data Loading
+Input: ./campus
+Expected: 7 buildings and 6 connections accepted,
+with no rejected records.
+Actual: 7 buildings and 6 connections accepted,
+with 0 rejected records.
+Result: PASS
+
+B02. Shortest Path
+Menu option: 8
+Input: Library to Engineering Building
+Expected: Shortest path with 3 connections.
+Actual: Library -> Student Union -> Science Building
+-> Engineering Building.
+Total connections: 3
+Result: PASS
+
+B03. Equal Shortest Paths
+Menu option: 8
+Input: Library to Gym
+Expected: Library -> Student Union -> Gym,
+following neighbor insertion order.
+Actual: Library -> Student Union -> Gym.
+Total connections: 2
+Result: PASS
+
+B04. Same Starting and Destination Building
+Menu option: 8
+Input: Library to Library
+Expected: Library with 0 connections.
+Actual: Library with 0 connections.
+Result: PASS
+
+B05. Disconnected Destination
+Menu option: 8
+Input: Library to Observatory
+Expected: No path exists.
+Actual: No path exists from Library to Observatory.
+Result: PASS
+
+B06. Unknown Starting Building
+Menu option: 8
+Input: Unknown to Library
+Expected: Unknown starting building error.
+Actual: Error: Unknown starting building "Unknown".
+Result: PASS
+
+B07. Unknown Destination Building
+Menu option: 8
+Input: Library to Unknown
+Expected: Unknown destination building error.
+Actual: Error: Unknown destination building "Unknown".
+Result: PASS
+
+B08. Case-Insensitive Shortest Path
+Menu option: 8
+Input: library to gym
+Expected: Library -> Student Union -> Gym.
+Actual: Library -> Student Union -> Gym.
+Total connections: 2
+Result: PASS
+
+B09. Original Graph Connectivity Report
+Menu option: 17
+
+Expected:
+Total buildings: 7
+Total connections: 6
+Highest degree: 3
+Buildings with highest degree: Student Union
+Isolated buildings: Observatory
+Connected components: 2
+
+Actual:
+Total buildings: 7
+Total connections: 6
+Highest degree: 3
+Buildings with highest degree: Student Union
+Isolated buildings: Observatory
+Connected components: 2
+
+Result: PASS
+
+
+------------------------------------------------------------
+CUSTOM GRAPH DATASET TESTING
+------------------------------------------------------------
+
+Dataset: testdata/member_b_graph
+Run command: ./campus testdata/member_b_graph
+
+B10. Custom Dataset Loading
+Expected: 6 buildings and 4 connections accepted,
+with no rejected graph records.
+Actual: 6 buildings and 4 connections accepted,
+with 0 rejected graph records.
+Result: PASS
+
+B11. Equal Shortest Paths
+Menu option: 8
+Input: A to D
+Expected: A -> B -> D, following insertion order.
+Actual: A -> B -> D.
+Total connections: 2
+Result: PASS
+
+B12. Same Starting and Destination Building
+Menu option: 8
+Input: A to A
+Expected: A with 0 connections.
+Actual: A with 0 connections.
+Result: PASS
+
+B13. Disconnected Destination
+Menu option: 8
+Input: A to E
+Expected: No path exists.
+Actual: No path exists from A to E.
+Result: PASS
+
+B14. Two Isolated Buildings
+Menu option: 8
+Input: E to F
+Expected: No path exists.
+Actual: No path exists from E to F.
+Result: PASS
+
+B15. Unknown Starting Building
+Menu option: 8
+Input: X to A
+Expected: Unknown starting building error.
+Actual: Error: Unknown starting building "X".
+Result: PASS
+
+B16. Unknown Destination Building
+Menu option: 8
+Input: A to X
+Expected: Unknown destination building error.
+Actual: Error: Unknown destination building "X".
+Result: PASS
+
+B17. Case-Insensitive Shortest Path
+Menu option: 8
+Input: a to d
+Expected: A -> B -> D with 2 connections.
+Actual: A -> B -> D.
+Total connections: 2
+Result: PASS
+
+B18. Custom Graph Connectivity Report
+Menu option: 17
+
+Expected:
+Total buildings: 6
+Total connections: 4
+Highest degree: 2
+Buildings with highest degree: A, B, C, D
+Isolated buildings: E, F
+Connected components: 3
+
+Actual:
+Total buildings: 6
+Total connections: 4
+Highest degree: 2
+Buildings with highest degree: A, B, C, D
+Isolated buildings: E, F
+Connected components: 3
+
+Result: PASS
+
+
+------------------------------------------------------------
+EDGE CASE AND ERROR HANDLING TESTING
+------------------------------------------------------------
+
+B19. Empty Graph Connectivity Report
+Dataset: testdata/member_c_empty
+Menu option: 17
+
+Expected:
+Total buildings: 0
+Total connections: 0
+Highest degree: 0
+Display an empty graph message.
+Buildings with highest degree: None
+Isolated buildings: None
+Connected components: 0
+
+Actual:
+Total buildings: 0
+Total connections: 0
+Highest degree: 0
+No buildings available.
+Buildings with highest degree: None
+Isolated buildings: None
+Connected components: 0
+
+Result: PASS
+
+B20. Single-Building Graph
+Dataset: testdata/collision
+Menu option: 17
+
+Expected:
+Total buildings: 1
+Total connections: 0
+Highest degree: 0
+Buildings with highest degree: Library
+Isolated buildings: Library
+Connected components: 1
+
+Actual:
+Total buildings: 1
+Total connections: 0
+Highest degree: 0
+Buildings with highest degree: Library
+Isolated buildings: Library
+Connected components: 1
+
+Result: PASS
+
+B21. Invalid and Duplicate Connections
+Dataset: testdata/member_c_invalid
+Menu option: 17
+
+Expected:
+2 valid connections accepted and 9 rejected.
+Total buildings: 5
+Total connections: 2
+Highest degree: 1
+Buildings with highest degree:
+Library, Student Union, Room #5, Student  Union
+Isolated buildings: Observatory
+Connected components: 3
+
+Actual:
+2 connections accepted and 9 rejected.
+Total buildings: 5
+Total connections: 2
+Highest degree: 1
+Buildings with highest degree:
+Library, Student Union, Room #5, Student  Union
+Isolated buildings: Observatory
+Connected components: 3
+
+Result: PASS
+
+B22. Missing File Handling
+Dataset: testdata/member_c_empty
+Input: Missing facilities.txt
+Expected: Display a file error and continue running.
+Actual: Missing file error displayed, file treated
+as empty, and the program continued successfully.
+Result: PASS
+
+------------------------------------------------------------
+REGRESSION TESTING
+------------------------------------------------------------
+
+Dataset: data/
+Run command: ./campus
+
+B23. Campus Graph Display
+Menu option: 5
+
+Expected:
+All seven buildings and their adjacency lists
+displayed in insertion order.
+
+Actual:
+Library: Student Union, Business Building
+Student Union: Library, Science Building, Gym
+Science Building: Student Union, Engineering Building
+Engineering Building: Science Building
+Business Building: Library, Gym
+Gym: Student Union, Business Building
+Observatory: (no connections)
+
+Result: PASS
+
+B24. BFS Reachability
+Menu option: 7
+Input: Library
+
+Expected:
+Library - Distance: 0
+Student Union - Distance: 1
+Business Building - Distance: 1
+Science Building - Distance: 2
+Gym - Distance: 2
+Engineering Building - Distance: 3
+Reachable: 6 of 7 buildings
+
+Actual:
+Library - Distance: 0
+Student Union - Distance: 1
+Business Building - Distance: 1
+Science Building - Distance: 2
+Gym - Distance: 2
+Engineering Building - Distance: 3
+Reachable: 6 of 7 buildings
+
+Result: PASS
+
+------------------------------------------------------------
+MEMBER B FINAL TESTING SUMMARY
+------------------------------------------------------------
+
+Total documented tests: 24
+Passed: 24
+Failed: 0
+
+Compilation: Successful on UNT CELL18.
+Shortest path (Option 8): PASS
+Graph connectivity report (Option 17): PASS
+Graph display regression (Option 5): PASS
+BFS reachability regression (Option 7): PASS
+Graph error handling: PASS
+
+All documented tests passed on commit fe9870d.
+
+Note: The member_c_empty and member_c_invalid datasets
+were available in the tested commit but were removed
+during a subsequent main branch update. The latest
+integrated version requires final verification. 
+
+
