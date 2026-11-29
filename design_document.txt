@@ -48,18 +48,75 @@ count with 0.
 
 -------------------------------------------------------------------------------------------
 
-4. Graph (Alka, with shared loading work)
+6. Graph (Alka)
 CampusGraph stores building names and a vector of neighbor lists. An adjacency
-list is suitable because each building connects to relatively few others;
-it stores O(V + E) information. Buildings and neighbors keep insertion order.
-Each walkway is saved at both endpoints but counted once. Duplicate/reversed
-edges, self-connections, and unknown endpoints are rejected. All graph
-features use this same representation. BFS uses a queue and marks a building
-visited when enqueued. The start has distance 0 and counts as reachable.
+list is suitable because each building connects to relatively few others.
+It stores O(V + E) information. Buildings and neighbors keep insertion order.
+Each walkway is stored at both endpoints but counted only once. Duplicate
+connections, reversed connections, self-connections, and unknown buildings
+are rejected. All graph functions use the same graph representation.
+
+6.1 BFS Reachability
+
+BFS uses a queue to visit nearby buildings before farther buildings.
+A visited vector prevents the same building from being visited more than
+once. Buildings are marked as visited when they are added to the queue.
+The starting building has a distance of 0 and counts as reachable.
+
+6.2 Shortest Path (Menu Option 8)
+
+The shortestPath() function uses BFS to find the shortest route between
+two buildings. Both building names are validated before starting BFS.
+The function uses a queue, a visited vector, a parent vector, and a
+distance vector.
+
+The parent vector remembers the previous building in the path. After
+the destination is reached, the path is reconstructed by following the
+parent indexes backward. The path is then reversed and displayed in
+the correct order along with the total number of connections.
+
+If multiple shortest paths exist, the first path discovered according
+to the neighbor insertion order is selected. If the starting and
+destination buildings are the same, the distance is 0. If no path
+exists, an appropriate message is displayed.
+
+6.3 Graph Connectivity Report (Menu Option 17)
+
+The displayConnectivityReport() function displays the total number of
+buildings, total connections, highest degree, buildings with the highest
+degree, isolated buildings, and number of connected components.
+
+The degree of a building is calculated using the size of its neighbor
+list. All buildings tied for the highest degree are displayed. Buildings
+with empty neighbor lists are considered isolated.
+
+Connected components are counted using BFS. Whenever an unvisited
+building is found, a new component is counted and BFS visits all
+buildings connected to it. An isolated building counts as one component.
+An empty graph displays an appropriate message and zero totals.
+
+6.4 Time and Space Complexity
+
+BFS reachability, shortest path, and connected component traversal
+have a time complexity of O(V + E), where V is the number of buildings
+and E is the number of connections. The traversal uses O(V) additional
+space for vectors and the queue. Building name lookup uses a linear
+search through the building vector.
+
+6.5 Custom Graph Testing
+
+The testdata/member_b_graph folder contains six buildings and four
+connections. It is designed to test multiple equally short paths,
+isolated buildings, tied highest degrees, invalid building names,
+and disconnected components.
+
+The expected connectivity report contains six buildings, four
+connections, a highest degree of two, two isolated buildings, and
+three connected components.
 
 -------------------------------------------------------------------------------------------
 
-5. Department tree (Sankalp)
+7. Department tree (Sankalp)
 DepartmentNode stores a name, parent pointer, depth, and vector of child
 pointers. Any number of children is allowed. DepartmentTree owns and deletes
 all nodes; copying is disabled to prevent duplicate deletion. The first valid
@@ -68,7 +125,7 @@ ignoring case and outer whitespace. Hierarchy and preorder visit children in
 insertion order; hierarchy indents four spaces per depth. Menu additions
 change memory only. An empty tree accepts a root without a parent prompt.
 
-6. Main modules
+8. Main modules
 Facility: stores ID, name, canonical building spelling, and category.
 HashTable: stores normalized IDs and indexes into the facilities vector.
 FacilityDatabase: loads, validates, displays, and searches facilities; keeps
@@ -80,7 +137,7 @@ Utils: trimming, splitting, case conversion, ID validation, record reading,
 warnings, summaries, and whole-line menu input.
 main.cpp: coordinates ordered loading and menu choices 0 through 9.
 
-7. Scope
+9. Scope
 Postorder, level-order, statistics, shortest paths, and reports are Final
 features. Their existing code is not required to finish Milestone 1.
 
