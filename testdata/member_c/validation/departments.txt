@@ -1,0 +1,21 @@
+# Member C validation with Windows line endings
+
+Too Early|Missing
+ University | nOnE 
+College of Engineering| UNIVERSITY 
+College of Science|University
+ Computer Science | College of Engineering 
+Electrical Engineering|College of Engineering
+Mathematics|College of Science
+Physics|College of Science
+computer science|University
+Lost|Missing
+Second Root|NONE
+Empty Parent|
+|University
+Too Few
+Too Many|University|Extra
+Before Parent|Later Parent
+Later Parent|University
+Room #5|University
+College  of Engineering|University
