@@ -294,3 +294,27 @@ The team uses GitHub for version control, collaboration, code integration, and t
 University of North Texas
 CSCE 2110 – Foundations of Data Structures
 Smart Campus Navigation and Facility Analytics System
+
+
+## Member C - Final department features
+
+- Option 13: postorder traversal, with children before their parent.
+- Option 14: level-order traversal (tree BFS) using a queue.
+- Option 15: total departments, leaf departments, height, and maximum children.
+
+Siblings stay in insertion order. Empty trees have total 0, leaves 0,
+height N/A, and maximum children 0. A root-only tree has total 1,
+leaves 1, height 0, and maximum children 0.
+
+Run the C++ department tests from the project root, locally or on CELL:
+
+```bash
+g++ -std=c++17 -Wall -Wextra -pedantic -g -Iinclude tests/member_c_final.cpp src/DepartmentTree.cpp src/Utils.cpp -o /tmp/member-c-tests
+/tmp/member-c-tests
+```
+
+The tests call department methods directly using the sample data and
+empty, root-only, branching, and validation files in testdata/member_c/.
+The validation file uses Windows line endings. All 46 checks passed locally.
+The existing menu options 13-15 were also checked separately.
+CELL verification is still to be recorded after running these commands there.
