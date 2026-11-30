@@ -92,141 +92,17 @@ ________________________________________________________________________________
 Tested by: Sankalp Gupta
 Environment: macOS, C++17
 
-Milestone 1: Historical planning table
-These original planned cases had no recorded outcomes. Current results are below.
-M1 menu: 6 = Add; 7 = Search; 8 = Hierarchy; 9 = Preorder.
-Use fresh sample data when checking fixed child counts.
-
-#     | Test                      | Input                          | Expected                            | Actual                              | Pass/Fail
-------+---------------------------+--------------------------------+-------------------------------------+-------------------------------------+------------
-M1-01 | Load sample tree          | Sample departments.txt         | 7 accepted, 0 rejected              | -                                   | Not tested
-M1-02 | Blank/comment lines       | Blank lines and # comments     | Skip lines; do not count as         | -                                   | Not tested
-      |                           |                                | rejected                            |                                     |
-M1-03 | Wrong field count         | Missing or extra field         | Reject; show filename, line and     | -                                   | Not tested
-      |                           |                                | reason                              |                                     |
-M1-04 | Missing file              | No departments.txt             | Show file error; continue without   | -                                   | Not tested
-      |                           |                                | crash                               |                                     |
-M1-05 | Invalid root              | First record: School|Missing   | Reject; first root needs parent     | -                                   | Not tested
-      |                           |                                | NONE                                |                                     |
-M1-06 | Unknown parent            | Biology|Missing                | Reject; tree stays unchanged        | -                                   | Not tested
-M1-07 | Parent appears later      | Child listed before parent     | Reject; parent must be accepted     | -                                   | Not tested
-      |                           |                                | first                               |                                     |
-M1-08 | Second root               | School|NONE after University   | Reject; keep the existing root      | -                                   | Not tested
-M1-09 | Duplicate department      | university after University    | Reject; keep first accepted record  | -                                   | Not tested
-M1-10 | Empty field               | Biology| or |University        | Reject; show filename, line and     | -                                   | Not tested
-      |                           |                                | reason                              |                                     |
-M1-11 | Empty tree                | Options 8 and 9; no            | Show clear empty-tree messages      | -                                   | Not tested
-      |                           | departments                    |                                     |                                     |
-M1-12 | Add root                  | Option 6; empty tree; School   | Add root without asking for a       | -                                   | Not tested
-      |                           |                                | parent                              |                                     |
-M1-13 | Root-only search          | Option 7; School               | Parent None; children 0; depth 0    | -                                   | Not tested
-M1-14 | Root-only traversal       | Options 8 and 9                | Show School only                    | -                                   | Not tested
-M1-15 | Add department            | Biology under University       | Add Biology as a child of           | -                                   | Not tested
-      |                           |                                | University                          |                                     |
-M1-16 | Add unknown parent        | Biology under Missing          | Show error; tree stays unchanged    | -                                   | Not tested
-M1-17 | Add duplicate             | Add University again           | Show duplicate error; no new node   | -                                   | Not tested
-M1-18 | Search sample root        | Option 7; University           | Parent None; children 2; depth 0    | -                                   | Not tested
-M1-19 | Search sample child       | Option 7; Computer Science     | Parent: College of Engineering;     | -                                   | Not tested
-      |                           |                                | children 0; depth 2                 |                                     |
-M1-20 | Case and spaces           | " computer SCIENCE "           | Find Computer Science               | -                                   | Not tested
-M1-21 | Missing department        | Option 7; Missing              | Show not found; return to menu      | -                                   | Not tested
-M1-22 | Name with spaces          | Add Data Science under College | Accept full name; search finds it   | -                                   | Not tested
-      |                           | of Science                     |                                     |                                     |
-M1-23 | Blank name                | Blank name when                | Show error; return to menu          | -                                   | Not tested
-      |                           | adding/searching               |                                     |                                     |
-M1-24 | Blank parent              | Add child with blank parent    | Show error; tree stays unchanged    | -                                   | Not tested
-M1-25 | Display hierarchy         | Option 8; sample tree          | Preorder; four spaces per depth;    | -                                   | Not tested
-      |                           |                                | sibling insertion order             |                                     |
-M1-26 | Preorder traversal        | Option 9; sample tree          | Show sequence below, no indentation | -                                   | Not tested
-M1-27 | More than 2 children      | Add third child to University  | Accept; general tree allows it      | -                                   | Not tested
-M1-28 | Memory-only addition      | Add Biology; restart program   | Biology not saved; file unchanged   | -                                   | Not tested
-M1-29 | Recovery after error      | Invalid add, then valid search | Search works; menu continues        | -                                   | Not tested
-
-Expected sample hierarchy:
-
-University
-    College of Engineering
-        Computer Science
-        Electrical Engineering
-    College of Science
-        Mathematics
-        Physics
-
-Expected sample preorder:
-
-University -> College of Engineering -> Computer Science ->
-Electrical Engineering -> College of Science -> Mathematics -> Physics
-
-____________________________________________________________________________________________________________________________________________
-
-Final: Historical local tests
-Date: November 18, 2026
-Environment: macOS, C++17
-
-Build: g++ -std=c++17 -Wall -Wextra -pedantic -Iinclude src/*.cpp -o campus
-Run: ./campus [data-directory]
-Input: Enter at startup; 13, Enter; 14, Enter; 15, Enter; 18.
-The existing menu uses 18 to exit; the assignment requires 0.
-
-#     | Test                      | Input                          | Expected                            | Actual                              | Pass/Fail
-------+---------------------------+--------------------------------+-------------------------------------+-------------------------------------+------------
-FC01  | Sample - Postorder        | sample files in data/; menu    | Postorder: Computer Science ->      | Postorder: Computer Science ->      | Passed
-      |                           | option 13.                     | Electrical Engineering -> College   | Electrical Engineering -> College   |
-      |                           |                                | of Engineering -> Mathematics ->    | of Engineering -> Mathematics ->    |
-      |                           |                                | Physics -> College of Science ->    | Physics -> College of Science ->    |
-      |                           |                                | University                          | University                          |
-FC02  | Sample - Level-order      | sample files in data/; menu    | Level-order: University -> College  | Level-order: University -> College  | Passed
-      |                           | option 14.                     | of Engineering -> College of        | of Engineering -> College of        |
-      |                           |                                | Science -> Computer Science ->      | Science -> Computer Science ->      |
-      |                           |                                | Electrical Engineering ->           | Electrical Engineering ->           |
-      |                           |                                | Mathematics -> Physics              | Mathematics -> Physics              |
-FC03  | Sample - Statistics       | sample files in data/; menu    | Total departments: 7; Leaf          | Total departments: 7; Leaf          | Passed
-      |                           | option 15.                     | departments: 4; Tree height: 2      | departments: 4; Tree height: 2      |
-FC04  | Empty - Postorder         | four empty input files; menu   | No departments are loaded.          | No departments are loaded.          | Passed
-      |                           | option 13.                     |                                     |                                     |
-FC05  | Empty - Level-order       | four empty input files; menu   | No departments are loaded.          | No departments are loaded.          | Passed
-      |                           | option 14.                     |                                     |                                     |
-FC06  | Empty - Statistics        | four empty input files; menu   | Total departments: 0; Leaf          | Total departments: 0; Leaf          | Passed
-      |                           | option 15.                     | departments: 0; Tree height: N/A    | departments: 0; Tree height: N/A    |
-FC07  | Root only - Postorder     | departments.txt containing     | Postorder: School                   | Postorder: School                   | Passed
-      |                           | School|NONE; other input files |                                     |                                     |
-      |                           | empty; menu option 13.         |                                     |                                     |
-FC08  | Root only - Level-order   | departments.txt containing     | Level-order: School                 | Level-order: School                 | Passed
-      |                           | School|NONE; other input files |                                     |                                     |
-      |                           | empty; menu option 14.         |                                     |                                     |
-FC09  | Root only - Statistics    | departments.txt containing     | Total departments: 1; Leaf          | Total departments: 1; Leaf          | Passed
-      |                           | School|NONE; other input files | departments: 1; Tree height: 0      | departments: 1; Tree height: 0      |
-      |                           | empty; menu option 15.         |                                     |                                     |
-FC10  | Branching - Postorder     | branching tree shown below;    | Postorder: Last -> Deep -> First -> | Postorder: Last -> Deep -> First -> | Passed
-      |                           | other input files empty; menu  | Second -> Third -> Root             | Second -> Third -> Root             |
-      |                           | option 13.                     |                                     |                                     |
-FC11  | Branching - Level-order   | branching tree shown below;    | Level-order: Root -> First ->       | Level-order: Root -> First ->       | Passed
-      |                           | other input files empty; menu  | Second -> Third -> Deep -> Last     | Second -> Third -> Deep -> Last     |
-      |                           | option 14.                     |                                     |                                     |
-FC12  | Branching - Statistics    | branching tree shown below;    | Total departments: 6; Leaf          | Total departments: 6; Leaf          | Passed
-      |                           | other input files empty; menu  | departments: 3; Tree height: 3      | departments: 3; Tree height: 3      |
-      |                           | option 15.                     |                                     |                                     |
-
-Custom department file for Branching:
-Root|NONE
-First|Root
-Second|Root
-Third|Root
-Deep|First
-Last|Deep
-
-SUMMARY: ALL 12 HISTORICAL TESTS PASSED LOCALLY
-
-____________________________________________________________________________________________________________________________________________
-
 Final: Current department tests
 Date: November 28, 2026
 Environment: macOS ARM64, Apple g++, C++17
 
-Build: g++ -std=c++17 -Wall -Wextra -pedantic -g -Iinclude tests/member_c_final.cpp src/DepartmentTree.cpp src/Utils.cpp -o /tmp/member-c-tests
-Run: /tmp/member-c-tests (from the project root)
+Build application: g++ -std=c++17 -Wall -Wextra -pedantic -g -Iinclude src/*.cpp -o /tmp/campus-member-c
+Run application: /tmp/campus-member-c data
 
-The tests call department methods directly. Numbers 9-15 identify department operations.
+The 46 results below are recorded development checks of department methods.
+For manual rechecks, use the application menu and the case data listed below.
+
+Numbers 9-15 identify department operations.
 In Input, \n means a line break. Dataset names below keep the table readable:
 Sample     : data/
 Empty      : testdata/member_c/empty/
@@ -403,14 +279,13 @@ FC16  | Branching maximum         | Branching; 15\n                | Maximum chi
       | children (rubric)         | \n                             |                                     |                                     |
 
 MEMORY CLEANUP AND MENU INTEGRATION
-MC32 build: g++ -std=c++17 -Wall -Wextra -pedantic -Iinclude src/*.cpp -o /tmp/campus-member-c
+Memory-check command: leaks --atExit -- /tmp/campus-member-c data
 
 #     | Test                      | Input                          | Expected                            | Actual                              | Pass/Fail
 ------+---------------------------+--------------------------------+-------------------------------------+-------------------------------------+------------
-MC31  | Tree memory cleanup       | run all 46 department checks   | all checks pass and no leaked       | 46/46 passed; 0 leaks for 0 total   | Passed
-      |                           | under macOS leaks:             | allocations remain at exit.         | leaked bytes; checker exit code 0.  |
-      |                           | leaks --atExit --              |                                     |                                     |
-      |                           | /tmp/member-c-tests            |                                     |                                     |
+MC31  | Tree memory cleanup       | Sample; add Data Science under | No leaked allocations at exit.      | 0 leaks; 0 total leaked bytes;      | Passed
+      |                           | College of Science; run 13,    |                                     | checker exit code 0.                |
+      |                           | 14, 15; exit 18.               |                                     |                                     |
 MC32  | Existing Final menu       | /tmp/campus-member-c data;     | postorder: Computer Science ->      | postorder: Computer Science ->      | Passed
       | integration               | startup Enter; 13, Enter; 14,  | Electrical Engineering -> College   | Electrical Engineering -> College   |
       |                           | Enter; 15, Enter; 18.          | of Engineering -> Mathematics ->    | of Engineering -> Mathematics ->    |
@@ -424,15 +299,15 @@ MC32  | Existing Final menu       | /tmp/campus-member-c data;     | postorder: 
       |                           |                                | statistics: total 7, leaves 4,      | statistics: total 7, leaves 4,      |
       |                           |                                | height 2, maximum children 2.       | height 2, maximum children 2.       |
 
-MC31 note: macOS restricted detailed process-memory contents.
+MC31 note: Rechecked the application directly on November 29, 2026; macOS restricted detailed process-memory contents.
 MC32 note: Existing main.cpp uses 18 to exit and was left unchanged.
 
 SUMMARY: ALL 46 DEPARTMENT CHECKS PASSED LOCALLY
 Memory cleanup - PASS (0 leaks, 0 total leaked bytes; checker exit code 0).
 Existing menu options 13-15 - PASS.
-Department test build - no warnings.
+Recorded department test build - no warnings.
 The full application has two existing signed-comparison warnings in FacilityDatabase.cpp.
-Starter data and teammate modules were unchanged; these results supersede the M1 plan.
+Starter data and teammate modules were unchanged.
 
 
 
