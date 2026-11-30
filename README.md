@@ -306,15 +306,22 @@ Siblings stay in insertion order. Empty trees have total 0, leaves 0,
 height N/A, and maximum children 0. A root-only tree has total 1,
 leaves 1, height 0, and maximum children 0.
 
-Run the C++ department tests from the project root, locally or on CELL:
+Build and run from the project root, locally or on CELL:
 
 ```bash
-g++ -std=c++17 -Wall -Wextra -pedantic -g -Iinclude tests/member_c_final.cpp src/DepartmentTree.cpp src/Utils.cpp -o /tmp/member-c-tests
-/tmp/member-c-tests
+g++ -std=c++17 -Wall -Wextra -pedantic -g -Iinclude src/*.cpp -o /tmp/campus-member-c
+/tmp/campus-member-c data
 ```
 
-The tests call department methods directly using the sample data and
-empty, root-only, branching, and validation files in testdata/member_c/.
-The validation file uses Windows line endings. All 46 checks passed locally.
-The existing menu options 13-15 were also checked separately.
-CELL verification is still to be recorded after running these commands there.
+Use options 9-15 and the test cases recorded in test_results.txt.
+For a department-only test case, copy the other input files to a temporary folder:
+
+```bash
+case_dir=$(mktemp -d)
+cp data/buildings.txt data/connections.txt data/facilities.txt "$case_dir/"
+cp testdata/member_c/empty/departments.txt "$case_dir/"
+/tmp/campus-member-c "$case_dir"
+```
+
+Replace empty with root_only, branching, or validation for the other cases.
+The original data files remain unchanged. CELL results still need to be recorded.
